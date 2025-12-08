@@ -3,7 +3,7 @@ import React, { useEffect, useState, useRef } from "react";
 import { Message } from "./message";
 import { CommandPalette } from "./command-palette";
 import { ScanlineEffect } from "./scanline-effect";
-import { Terminal, Wifi, Battery, Cpu } from "lucide-react";
+import { Terminal, Wifi, Battery, Cpu, WifiOff } from "lucide-react";
 
 type MessageType = {
   id: string;
@@ -105,8 +105,6 @@ export function TerminalChat() {
     );
   }
 
-  console.log("isTyping", isTyping);
-
   return (
     <div className="min-h-screen w-full bg-[#0a0a0a] text-[#00ff41] font-mono relative overflow-hidden flex flex-col">
       <ScanlineEffect />
@@ -116,21 +114,30 @@ export function TerminalChat() {
         <div className="flex items-center space-x-2">
           <Terminal className="w-5 h-5 text-[#00ff41]" />
           <span className="font-bold tracking-widest text-sm md:text-base">
-            NEXUS_OS v4.2
+            NEXUS_OS v1.2
           </span>
         </div>
         <div className="flex items-center space-x-4 text-xs md:text-sm text-[#00ff41] opacity-70">
           <div className="flex items-center space-x-1">
-            <Wifi className="w-4 h-4" />
-            <span className="hidden sm:inline">CONNECTED</span>
+            {messages.length > 0 ? (
+              <>
+                <Wifi className="w-4 h-4" />
+                <span className="hidden sm:inline animate-pulse">
+                  CONNECTED
+                </span>
+              </>
+            ) : (
+              <>
+                <WifiOff className="w-4 h-4 text-[#fcab0a]" />
+                <span className="hidden sm:inline animate-pulse text-[#fcab0a]">
+                  CONNECTING...
+                </span>
+              </>
+            )}
           </div>
           <div className="flex items-center space-x-1">
             <Cpu className="w-4 h-4" />
-            <span className="hidden sm:inline">CPU: 12%</span>
-          </div>
-          <div className="flex items-center space-x-1">
-            <Battery className="w-4 h-4" />
-            <span className="hidden sm:inline">PWR: 100%</span>
+            <span className="hidden sm:inline">{navigator.platform}</span>
           </div>
         </div>
       </header>

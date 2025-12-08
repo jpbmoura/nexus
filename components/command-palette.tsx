@@ -32,7 +32,7 @@ export function CommandPalette({
       }`}
     >
       <div className="text-[#4a4a4a] text-xs mb-3 uppercase tracking-widest">
-        Available Commands:
+        Comandos Disponíveis:
       </div>
       <div className="grid grid-cols-1 gap-2">
         {options.map((option, index) => (
